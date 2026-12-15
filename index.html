@@ -9,7 +9,45 @@
 <meta property="og:title" content="Grow with Honey">
 <meta property="og:description" content="One-to-one early years sessions at home in Dubai, focused on confidence and school readiness.">
 <meta property="og:type" content="website">
-<style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}</style>
+<style>[hidden]{display:none!important}img{max-width:100%}body{margin:0}
+/* ---------- featured + gallery ---------- */
+.featured{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.feat{all:unset;cursor:pointer;display:block;width:100%}
+.feat img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 22px 22px;border:5px solid var(--honey-soft);box-shadow:0 10px 24px rgba(90,58,42,.12);transition:transform .25s ease}
+.feat:hover img{transform:translateY(-3px)}
+.feat:focus-visible img{outline:3px solid var(--sage);outline-offset:3px}
+.feat-cap{display:grid;gap:2px;margin-top:12px;text-align:center}
+.feat-cap b{font-family:var(--f-display);font-size:1.3rem;font-weight:600}
+.feat-cap span{color:var(--ink-soft);font-size:.95rem}
+.albums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+@media (max-width:640px){.albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.album .a-body{padding:10px 11px 12px}.album h3{font-size:1.02rem}.album .tags{display:none}}
+.album{all:unset;cursor:pointer;display:grid;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s}
+.album:hover{border-color:var(--honey)}
+.album:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+.album img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block}
+.album .a-body{padding:14px 16px 16px;display:grid;gap:6px}
+.album h3{font-size:1.2rem}
+.album .a-count{font-size:.85rem;color:var(--ink-soft)}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+.tags li,.lb-tags li{font-size:.74rem;line-height:1.3;padding:3px 9px;border-radius:999px;background:var(--honey-soft);color:var(--ink)}
+.lightbox{border:0;padding:0;margin:auto;width:min(1100px,100vw);max-height:100dvh;background:transparent;color:var(--ink)}
+.lightbox::backdrop{background:rgba(34,24,18,.82)}
+.lb-inner{position:relative;background:var(--card);border-radius:20px;overflow:auto;max-height:96dvh;display:flex;flex-direction:column}
+.lb-fig{margin:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);min-height:0}
+.lb-stage{position:relative;background:#1f1712;display:flex;align-items:center;justify-content:center;min-height:300px;max-height:90dvh;touch-action:pan-y}
+.lb-stage img{max-width:100%;max-height:90dvh;object-fit:contain;display:block}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(250,247,241,.9);color:#3A261C;font-size:1.8rem;line-height:1;cursor:pointer}
+.lb-nav.prev{left:10px}.lb-nav.next{right:10px}
+.lb-nav:focus-visible,.lb-close:focus-visible{outline:3px solid var(--honey)}
+.lb-close{position:absolute;top:10px;right:10px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(250,247,241,.92);color:#3A261C;font-size:1.6rem;cursor:pointer}
+.lb-fig figcaption{padding:28px 26px;overflow:auto;display:grid;align-content:start;gap:10px}
+.lb-fig h3{font-size:1.6rem}
+.lb-count{font-size:.85rem;color:var(--ink-soft);margin:0}
+.lb-tags{display:flex;flex-wrap:wrap;gap:5px;margin:0;padding:0;list-style:none}
+@media (max-width:900px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.lb-fig{grid-template-columns:minmax(0,1fr)}.lb-stage{max-height:58dvh;min-height:0}.lb-stage img{max-height:58dvh}}
+@media (max-width:520px){.featured{gap:14px}.feat-cap b{font-size:1.1rem}.feat-cap span{font-size:.85rem}.lb-fig figcaption{padding:18px}}
+@media (prefers-reduced-motion:reduce){.feat img{transition:none}}
+</style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -519,6 +557,44 @@ footer{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display
       <li><span class="min">after</span><b>Brief feedback</b><span class="muted">What we worked on, and an idea to try at home if you’d like one.</span></li>
     </ol>
   </div>
+
+
+  <!-- Learning in action (featured) -->
+  <div class="block" id="moments">
+    <div class="block-head">
+      <h2>Learning in action</h2>
+      <p>Moments from real one-to-one sessions, shared with the family’s written consent. Children’s names are never shown. Tap a photo to see more from that activity.</p>
+    </div>
+    <ul class="featured"><li><button class="feat" type="button" data-album="monster-truck" data-i="0"><img src="assets/gallery/monster-truck-1-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Monster truck modelling</b><span>Fine motor skills through a favourite toy</span></span></button></li><li><button class="feat" type="button" data-album="gruffalo" data-i="2"><img src="assets/gallery/gruffalo-3-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Our own Gruffalo</b><span>Story-inspired design and making</span></span></button></li><li><button class="feat" type="button" data-album="letter-roads" data-i="3"><img src="assets/gallery/letter-roads-4-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Letter roads</b><span>Learning how letters are formed, with a toy car</span></span></button></li><li><button class="feat" type="button" data-album="parking-and-equal-groups" data-i="1"><img src="assets/gallery/parking-and-equal-groups-2-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Parking by numbers</b><span>Linking numerals with real objects</span></span></button></li><li><button class="feat" type="button" data-album="reading-writing-words" data-i="2"><img src="assets/gallery/reading-writing-words-3-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Sound by sound</b><span>Segmenting words and writing them</span></span></button></li><li><button class="feat" type="button" data-album="adding" data-i="1"><img src="assets/gallery/adding-2-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Adding with counters</b><span>Concrete first steps into addition</span></span></button></li></ul>
+  </div>
+
+  <!-- Gallery -->
+  <div class="block" id="gallery">
+    <div class="block-head">
+      <h2>More from our sessions</h2>
+      <p>Each activity is planned with a learning intention in mind, and shaped around the child’s interests. Choose an activity to flip through its photos.</p>
+    </div>
+    <ul class="albums" id="albumList"></ul>
+  </div>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+    <div class="lb-inner">
+      <button class="lb-close" type="button" aria-label="Close gallery">×</button>
+      <figure class="lb-fig">
+        <div class="lb-stage">
+          <button class="lb-nav prev" type="button" aria-label="Previous photo">‹</button>
+          <img id="lbImg" alt="">
+          <button class="lb-nav next" type="button" aria-label="Next photo">›</button>
+        </div>
+        <figcaption>
+          <p class="lb-count" id="lbCount"></p>
+          <h3 id="lbTitle"></h3>
+          <ul class="lb-tags" id="lbTags"></ul>
+          <p id="lbCap"></p>
+        </figcaption>
+      </figure>
+    </div>
+  </dialog>
 
   <!-- EYFS areas -->
   <div class="block">
@@ -1061,6 +1137,46 @@ function finish(){
 }
 showStep(0);
 window.addEventListener('resize',()=>{if(step===3&&!signed)sizeSig()});
+})();
+
+/* ---------- gallery ---------- */
+(function(){
+  const ALBUMS=[{"id": "monster-truck", "title": "Monster truck modelling", "tags": ["Physical Development: fine motor", "Expressive Arts and Design", "Mathematics: shape"], "caption": "Rolling, flattening and pinching dough strengthens the small hand muscles children later use to hold a pencil. Following the child’s fascination with a monster truck, the model became a chance to talk about circular wheels and a rectangular body. <em>Playing and exploring.</em>", "alt": "Hands shaping red play dough beside a toy monster truck", "photos": [{"src": "assets/gallery/monster-truck-1.webp", "sm": "assets/gallery/monster-truck-1-sm.webp", "w": 1400, "h": 788}, {"src": "assets/gallery/monster-truck-2.webp", "sm": "assets/gallery/monster-truck-2-sm.webp", "w": 1400, "h": 631}, {"src": "assets/gallery/monster-truck-3.webp", "sm": "assets/gallery/monster-truck-3-sm.webp", "w": 1400, "h": 788}]}, {"id": "playdough-letters-numbers", "title": "Letters and numbers in dough", "tags": ["Literacy: writing", "Mathematics: number", "Physical Development: fine motor"], "caption": "Rolling dough into long lines and shaping it over letter and number cards gives children a physical feel for each shape before they are asked to write it. Matching dough numerals to written ones links each symbol to its name.", "alt": "Red play dough shaped over letter and number cards", "photos": [{"src": "assets/gallery/playdough-letters-numbers-1.webp", "sm": "assets/gallery/playdough-letters-numbers-1-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/playdough-letters-numbers-2.webp", "sm": "assets/gallery/playdough-letters-numbers-2-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/playdough-letters-numbers-3.webp", "sm": "assets/gallery/playdough-letters-numbers-3-sm.webp", "w": 1213, "h": 1400}, {"src": "assets/gallery/playdough-letters-numbers-4.webp", "sm": "assets/gallery/playdough-letters-numbers-4-sm.webp", "w": 661, "h": 1400}, {"src": "assets/gallery/playdough-letters-numbers-5.webp", "sm": "assets/gallery/playdough-letters-numbers-5-sm.webp", "w": 788, "h": 1400}]}, {"id": "gruffalo", "title": "Our own Gruffalo", "tags": ["Expressive Arts and Design", "Communication and Language", "Physical Development: fine motor"], "caption": "Inspired by a familiar story, the child chooses materials to design a character mask, using scissors, glue and crayons with growing control. Talking about the character’s features builds descriptive vocabulary. <em>Creating and thinking critically.</em>", "alt": "Making a Gruffalo mask from paper, play dough and crayons, with the book nearby", "photos": [{"src": "assets/gallery/gruffalo-1.webp", "sm": "assets/gallery/gruffalo-1-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/gruffalo-2.webp", "sm": "assets/gallery/gruffalo-2-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/gruffalo-3.webp", "sm": "assets/gallery/gruffalo-3-sm.webp", "w": 788, "h": 1400}]}, {"id": "alphabet", "title": "Exploring the alphabet", "tags": ["Literacy: word reading", "Communication and Language"], "caption": "Following the child’s choice of alphabet cards, we found letters, said their sounds and had a go at writing them. Letting children lead with resources they have chosen builds ownership and motivation. <em>Active learning.</em>", "alt": "Illustrated alphabet cards spread out next to handwritten letters", "photos": [{"src": "assets/gallery/alphabet-1.webp", "sm": "assets/gallery/alphabet-1-sm.webp", "w": 788, "h": 1400}]}, {"id": "word-roads", "title": "Word roads", "tags": ["Literacy: word reading"], "caption": "Letter cards sit along a drawn “road”, and a toy car drives beneath each sound to show how sounds join to make a word, such as s-a-t, <em>sat</em>. This makes blending visible and hands-on.", "alt": "Letter cards beside a drawn road for a toy car", "photos": [{"src": "assets/gallery/word-roads-1.webp", "sm": "assets/gallery/word-roads-1-sm.webp", "w": 670, "h": 1400}]}, {"id": "letter-roads", "title": "Letter roads", "tags": ["Literacy: writing", "Physical Development: fine and gross motor"], "caption": "Large letter “roads” show where each letter starts and which way it goes. Children follow them with a toy car, then a finger, then a crayon, moving from big movements to the smaller, controlled marks needed for writing.", "alt": "A large letter road traced with a toy car and crayon", "photos": [{"src": "assets/gallery/letter-roads-1.webp", "sm": "assets/gallery/letter-roads-1-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/letter-roads-2.webp", "sm": "assets/gallery/letter-roads-2-sm.webp", "w": 1271, "h": 1400}, {"src": "assets/gallery/letter-roads-3.webp", "sm": "assets/gallery/letter-roads-3-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/letter-roads-4.webp", "sm": "assets/gallery/letter-roads-4-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/letter-roads-5.webp", "sm": "assets/gallery/letter-roads-5-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/letter-roads-6.webp", "sm": "assets/gallery/letter-roads-6-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/letter-roads-7.webp", "sm": "assets/gallery/letter-roads-7-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/letter-roads-8.webp", "sm": "assets/gallery/letter-roads-8-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/letter-roads-9.webp", "sm": "assets/gallery/letter-roads-9-sm.webp", "w": 788, "h": 1400}]}, {"id": "letter-formation-i-n", "cover": 1, "title": "Letter formation: i and n", "tags": ["Literacy: writing", "Physical Development: fine motor"], "caption": "After watching the adult model each letter, the child practises forming <em>i</em> and <em>n</em> on large letter roads, then has a go independently around the edges of the page.", "alt": "Large letter roads for i and n, with practice letters around them", "photos": [{"src": "assets/gallery/letter-formation-i-n-1.webp", "sm": "assets/gallery/letter-formation-i-n-1-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/letter-formation-i-n-2.webp", "sm": "assets/gallery/letter-formation-i-n-2-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/letter-formation-i-n-3.webp", "sm": "assets/gallery/letter-formation-i-n-3-sm.webp", "w": 788, "h": 1400}]}, {"id": "numbers-and-quantities", "title": "Numbers and quantities", "tags": ["Mathematics: number"], "caption": "Matching number stickers to written numerals, then showing each amount with dots, helps children link numerals and amounts, an important step in understanding what a number means.", "alt": "Numeral grids with matching stickers and coloured dots", "photos": [{"src": "assets/gallery/numbers-and-quantities-1.webp", "sm": "assets/gallery/numbers-and-quantities-1-sm.webp", "w": 1400, "h": 1368}, {"src": "assets/gallery/numbers-and-quantities-2.webp", "sm": "assets/gallery/numbers-and-quantities-2-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/numbers-and-quantities-3.webp", "sm": "assets/gallery/numbers-and-quantities-3-sm.webp", "w": 567, "h": 1400}, {"src": "assets/gallery/numbers-and-quantities-4.webp", "sm": "assets/gallery/numbers-and-quantities-4-sm.webp", "w": 788, "h": 1400}, {"src": "assets/gallery/numbers-and-quantities-5.webp", "sm": "assets/gallery/numbers-and-quantities-5-sm.webp", "w": 693, "h": 1400}]}, {"id": "parking-and-equal-groups", "title": "Parking and equal groups", "tags": ["Mathematics: number and comparison", "Communication and Language"], "caption": "The child parks a car in the bay whose number is called out, or chooses a bay and says its number. Later, cars are sorted into circles to compare groups, introducing the words “more than”, “fewer than” and “equal”, and the equals sign. <em>Active learning.</em>", "alt": "Toy cars parked in numbered cardboard bays and grouped in circles", "photos": [{"src": "assets/gallery/parking-and-equal-groups-1.webp", "sm": "assets/gallery/parking-and-equal-groups-1-sm.webp", "w": 1050, "h": 1400}, {"src": "assets/gallery/parking-and-equal-groups-2.webp", "sm": "assets/gallery/parking-and-equal-groups-2-sm.webp", "w": 1050, "h": 1400}, {"src": "assets/gallery/parking-and-equal-groups-3.webp", "sm": "assets/gallery/parking-and-equal-groups-3-sm.webp", "w": 1193, "h": 1400}, {"src": "assets/gallery/parking-and-equal-groups-4.webp", "sm": "assets/gallery/parking-and-equal-groups-4-sm.webp", "w": 1400, "h": 1158}, {"src": "assets/gallery/parking-and-equal-groups-5.webp", "sm": "assets/gallery/parking-and-equal-groups-5-sm.webp", "w": 1050, "h": 1400}, {"src": "assets/gallery/parking-and-equal-groups-6.webp", "sm": "assets/gallery/parking-and-equal-groups-6-sm.webp", "w": 1050, "h": 1400}, {"src": "assets/gallery/parking-and-equal-groups-7.webp", "sm": "assets/gallery/parking-and-equal-groups-7-sm.webp", "w": 1400, "h": 1050}]}, {"id": "reading-writing-words", "title": "Reading and writing words", "tags": ["Literacy: word reading and writing"], "caption": "The child blends sounds to read simple words such as <em>sat</em>, <em>pin</em> and <em>mat</em>, then breaks words like <em>pan</em> and <em>nip</em> into their sounds and writes one letter for each sound.", "alt": "Simple words on paper, with boxes for writing one letter per sound", "photos": [{"src": "assets/gallery/reading-writing-words-1.webp", "sm": "assets/gallery/reading-writing-words-1-sm.webp", "w": 945, "h": 1400}, {"src": "assets/gallery/reading-writing-words-2.webp", "sm": "assets/gallery/reading-writing-words-2-sm.webp", "w": 1050, "h": 1400}, {"src": "assets/gallery/reading-writing-words-3.webp", "sm": "assets/gallery/reading-writing-words-3-sm.webp", "w": 1126, "h": 1400}, {"src": "assets/gallery/reading-writing-words-4.webp", "sm": "assets/gallery/reading-writing-words-4-sm.webp", "w": 1382, "h": 1400}, {"src": "assets/gallery/reading-writing-words-5.webp", "sm": "assets/gallery/reading-writing-words-5-sm.webp", "w": 1050, "h": 1400}]}, {"id": "adding", "title": "Adding with counters", "tags": ["Mathematics: number"], "caption": "Combining two groups of counters and finding the total gives children a concrete experience of addition before it is written as a number sentence.", "alt": "Coloured counters in circles above handwritten number sentences", "photos": [{"src": "assets/gallery/adding-1.webp", "sm": "assets/gallery/adding-1-sm.webp", "w": 1050, "h": 1400}, {"src": "assets/gallery/adding-2.webp", "sm": "assets/gallery/adding-2-sm.webp", "w": 1050, "h": 1400}, {"src": "assets/gallery/adding-3.webp", "sm": "assets/gallery/adding-3-sm.webp", "w": 777, "h": 1400}, {"src": "assets/gallery/adding-4.webp", "sm": "assets/gallery/adding-4-sm.webp", "w": 1050, "h": 1400}]}, {"id": "writing-letters", "title": "Writing letters", "tags": ["Literacy: writing", "Physical Development: fine motor"], "caption": "The child writes familiar letters independently, drawing on the movements practised on the letter roads.", "alt": "Letters written independently on sheets of paper", "photos": [{"src": "assets/gallery/writing-letters-1.webp", "sm": "assets/gallery/writing-letters-1-sm.webp", "w": 1050, "h": 1400}, {"src": "assets/gallery/writing-letters-2.webp", "sm": "assets/gallery/writing-letters-2-sm.webp", "w": 1050, "h": 1400}]}];
+  const list=document.getElementById('albumList'), lb=document.getElementById('lightbox');
+  if(!list||!lb) return;
+  const esc=s=>s.replace(/<[^>]+>/g,'');
+  ALBUMS.forEach(a=>{
+    const li=document.createElement('li');
+    li.innerHTML=`<button class="album" type="button" data-album="${a.id}"><img src="${a.photos[a.cover||0].sm}" alt="" loading="lazy" width="640" height="480"><span class="a-body"><h3>${a.title}</h3><ul class="tags">${a.tags.map(t=>`<li>${t}</li>`).join('')}</ul><span class="a-count">${a.photos.length} photo${a.photos.length>1?'s':''}</span></span></button>`;
+    list.appendChild(li);
+  });
+  let cur=null, idx=0;
+  const img=document.getElementById('lbImg');
+  function show(){
+    const p=cur.photos[idx];
+    img.src=p.src; img.width=p.w; img.height=p.h;
+    img.alt=`${cur.alt} (photo ${idx+1} of ${cur.photos.length})`;
+    document.getElementById('lbCount').textContent=cur.photos.length>1?`Photo ${idx+1} of ${cur.photos.length}`:'';
+    lb.querySelectorAll('.lb-nav').forEach(b=>b.hidden=cur.photos.length<2);
+    const n=cur.photos[(idx+1)%cur.photos.length]; (new Image()).src=n.src;
+  }
+  function open(id,i){
+    cur=ALBUMS.find(a=>a.id===id); idx=i||0;
+    document.getElementById('lbTitle').textContent=cur.title;
+    document.getElementById('lbTags').innerHTML=cur.tags.map(t=>`<li>${t}</li>`).join('');
+    document.getElementById('lbCap').innerHTML=cur.caption;
+    show(); lb.showModal();
+  }
+  const step=d=>{idx=(idx+d+cur.photos.length)%cur.photos.length;show();};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-album]'); if(b) open(b.dataset.album,+(b.dataset.i||0));});
+  lb.querySelector('.prev').onclick=()=>step(-1);
+  lb.querySelector('.next').onclick=()=>step(1);
+  lb.querySelector('.lb-close').onclick=()=>lb.close();
+  lb.addEventListener('click',e=>{if(e.target===lb) lb.close();});
+  lb.addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1); if(e.key==='ArrowLeft')step(-1);});
+  let x0=null; const st=lb.querySelector('.lb-stage');
+  st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+  st.addEventListener('touchend',e=>{if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) step(dx<0?1:-1); x0=null;});
 })();
 </script>
 
