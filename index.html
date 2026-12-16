@@ -47,6 +47,17 @@
 @media (max-width:900px){.featured{grid-template-columns:repeat(2,minmax(0,1fr))}.lb-fig{grid-template-columns:minmax(0,1fr)}.lb-stage{max-height:58dvh;min-height:0}.lb-stage img{max-height:58dvh}}
 @media (max-width:520px){.featured{gap:14px}.feat-cap b{font-size:1.1rem}.feat-cap span{font-size:.85rem}.lb-fig figcaption{padding:18px}}
 @media (prefers-reduced-motion:reduce){.feat img{transition:none}}
+
+.testi{margin-top:8px}
+.testi-list{list-style:none;padding:0;margin:0;display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.testi-list:has(> li:only-child){grid-template-columns:minmax(0,760px);justify-content:center}
+.quote{position:relative;margin:0;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:56px 44px 32px;box-shadow:0 10px 30px rgba(90,58,42,.06);overflow:hidden}
+.quote::before{content:"\201C";position:absolute;left:26px;top:-18px;font-family:var(--f-display);font-size:8rem;line-height:1;color:var(--honey);opacity:.55}
+.quote blockquote{margin:0;position:relative;font-family:var(--f-display);font-size:clamp(1.3rem,2.4vw,1.65rem);line-height:1.4;color:var(--ink)}
+.quote figcaption{position:relative;margin-top:22px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink)}
+.quote figcaption span{font-weight:400;color:var(--ink-soft)}
+.quote figcaption::before{content:"";width:28px;height:2px;background:var(--honey);border-radius:2px}
+@media (max-width:640px){.quote{padding:38px 22px 24px;border-radius:22px}.quote::before{font-size:6.5rem;left:16px}}
 </style>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -565,7 +576,7 @@ footer{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display
       <h2>Learning in action</h2>
       <p>Moments from real one-to-one sessions, shared with the family’s written consent. Children’s names are never shown. Tap a photo to see more from that activity.</p>
     </div>
-    <ul class="featured"><li><button class="feat" type="button" data-album="monster-truck" data-i="0"><img src="assets/gallery/monster-truck-1-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Monster truck modelling</b><span>Fine motor skills through a favourite toy</span></span></button></li><li><button class="feat" type="button" data-album="gruffalo" data-i="2"><img src="assets/gallery/gruffalo-3-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Our own Gruffalo</b><span>Story-inspired design and making</span></span></button></li><li><button class="feat" type="button" data-album="letter-roads" data-i="3"><img src="assets/gallery/letter-roads-4-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Letter roads</b><span>Learning how letters are formed, with a toy car</span></span></button></li><li><button class="feat" type="button" data-album="parking-and-equal-groups" data-i="1"><img src="assets/gallery/parking-and-equal-groups-2-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Parking by numbers</b><span>Linking numerals with real objects</span></span></button></li><li><button class="feat" type="button" data-album="reading-writing-words" data-i="2"><img src="assets/gallery/reading-writing-words-3-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Sound by sound</b><span>Segmenting words and writing them</span></span></button></li><li><button class="feat" type="button" data-album="adding" data-i="1"><img src="assets/gallery/adding-2-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Adding with counters</b><span>Concrete first steps into addition</span></span></button></li></ul>
+    <ul class="featured"><li><button class="feat" type="button" data-album="monster-truck" data-i="2"><img src="assets/gallery/feat-monster-truck-3-sm.webp" alt="" loading="lazy" width="640" height="800"><span class="feat-cap"><b>Monster truck modelling</b><span>Fine motor skills through a favourite toy</span></span></button></li><li><button class="feat" type="button" data-album="gruffalo" data-i="2"><img src="assets/gallery/feat-gruffalo-3-sm.webp" alt="" loading="lazy" width="640" height="800"><span class="feat-cap"><b>Our own Gruffalo</b><span>Story-inspired design and making</span></span></button></li><li><button class="feat" type="button" data-album="letter-roads" data-i="3"><img src="assets/gallery/feat-letter-roads-4-sm.webp" alt="" loading="lazy" width="640" height="800"><span class="feat-cap"><b>Letter roads</b><span>Learning how letters are formed, with a toy car</span></span></button></li><li><button class="feat" type="button" data-album="parking-and-equal-groups" data-i="1"><img src="assets/gallery/parking-and-equal-groups-2-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Parking by numbers</b><span>Linking numerals with real objects</span></span></button></li><li><button class="feat" type="button" data-album="reading-writing-words" data-i="2"><img src="assets/gallery/reading-writing-words-3-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Sound by sound</b><span>Segmenting words and writing them</span></span></button></li><li><button class="feat" type="button" data-album="adding" data-i="1"><img src="assets/gallery/adding-2-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Adding with counters</b><span>Concrete first steps into addition</span></span></button></li></ul>
   </div>
 
   <!-- Gallery -->
@@ -595,6 +606,23 @@ footer{margin-top:72px;padding-top:28px;border-top:1px solid var(--line);display
       </figure>
     </div>
   </dialog>
+
+
+  <!-- Testimonials -->
+  <div class="block testi" id="reviews" hidden>
+    <div class="block-head">
+      <h2>What parents say</h2>
+      <p>Shared by parents, in their own words, with their permission.</p>
+    </div>
+    <ul class="testi-list">
+      <!-- To publish: paste a parent's words below, then remove "hidden" from #reviews.
+      <li><figure class="quote">
+        <blockquote><p>QUOTE</p></blockquote>
+        <figcaption>NAME <span>· Mum, Dubai</span></figcaption>
+      </figure></li>
+      -->
+    </ul>
+  </div>
 
   <!-- EYFS areas -->
   <div class="block">
