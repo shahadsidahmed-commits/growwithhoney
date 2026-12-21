@@ -456,6 +456,12 @@ figure.comb .tag{z-index:3;left:-6%;right:auto;top:-6%;bottom:auto;white-space:n
 
 @media (min-width:900px){.albums{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}}
 @media (max-width:640px){.albums > li:last-child:nth-child(odd){grid-column:1/-1}.albums > li:last-child:nth-child(odd) img{aspect-ratio:16/9}}
+
+.more-wrap{display:flex;justify-content:center;margin-top:26px}
+.more-btn span{font-weight:400;opacity:.75}
+.more-btn::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s;margin-left:4px}
+.more-btn[aria-expanded="true"]::after{transform:translateY(2px) rotate(-135deg)}
+.more-intro{color:var(--ink-soft);margin:26px auto 18px;max-width:60ch;text-align:center}
 </style>
 </head>
 <body>
@@ -592,15 +598,13 @@ figure.comb .tag{z-index:3;left:-6%;right:auto;top:-6%;bottom:auto;white-space:n
     </div>
     <ul class="featured"><li><button class="feat" type="button" data-album="monster-truck" data-i="2"><img src="assets/gallery/feat-monster-truck-3-sm.webp" alt="" loading="lazy" width="640" height="800"><span class="feat-cap"><b>Monster truck modelling</b><span>Fine motor skills through a favourite toy</span></span></button></li><li><button class="feat" type="button" data-album="gruffalo" data-i="2"><img src="assets/gallery/feat-gruffalo-3-sm.webp" alt="" loading="lazy" width="640" height="800"><span class="feat-cap"><b>Our own Gruffalo</b><span>Story-inspired design and making</span></span></button></li><li><button class="feat" type="button" data-album="letter-roads" data-i="3"><img src="assets/gallery/feat-letter-roads-4-sm.webp" alt="" loading="lazy" width="640" height="800"><span class="feat-cap"><b>Letter roads</b><span>Learning how letters are formed, with a toy car</span></span></button></li><li><button class="feat" type="button" data-album="parking-and-equal-groups" data-i="1"><img src="assets/gallery/parking-and-equal-groups-2-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Parking by numbers</b><span>Linking numerals with real objects</span></span></button></li><li><button class="feat" type="button" data-album="reading-writing-words" data-i="3"><img src="assets/gallery/reading-writing-words-3-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Sound by sound</b><span>Segmenting words and writing them</span></span></button></li><li><button class="feat" type="button" data-album="adding" data-i="1"><img src="assets/gallery/adding-2-sm.webp" alt="" loading="lazy" width="640" height="853"><span class="feat-cap"><b>Adding with counters</b><span>Concrete first steps into addition</span></span></button></li></ul>
     <div class="note-band"><h3>Starting from what they love</h3><p>When I began working with one child, they refused any kind of mark making. I noticed how much they loved cars, so I brought cars into our activities: letter roads to drive along, numbered parking bays, word roads. Before long, writing was something they wanted to do. That is how I plan every session: around the child in front of me.</p></div>
-  </div>
-
-  <!-- Gallery -->
-  <div class="block" id="gallery">
-    <div class="block-head">
-      <h2>More from our sessions</h2>
-      <p>Each activity is planned with a learning intention in mind, and shaped around the child’s interests. Choose an activity to flip through its photos.</p>
+    <div class="more-wrap">
+      <button class="btn ghost more-btn" type="button" id="moreBtn" aria-expanded="false" aria-controls="allActivities">See all activities <span>(48 photos)</span></button>
     </div>
-    <ul class="albums" id="albumList"></ul>
+    <div id="allActivities" hidden>
+      <p class="more-intro">Each activity is planned with a learning intention in mind and shaped around the child’s interests. Choose one to flip through its photos.</p>
+      <ul class="albums" id="albumList"></ul>
+    </div>
   </div>
 
   <dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
@@ -1221,6 +1225,11 @@ window.addEventListener('resize',()=>{if(step===3&&!signed)sizeSig()});
   st.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
   st.addEventListener('touchend',e=>{if(x0===null)return; const dx=e.changedTouches[0].clientX-x0; if(Math.abs(dx)>40) step(dx<0?1:-1); x0=null;});
 })();
+
+  (function(){const b=document.getElementById('moreBtn'),p=document.getElementById('allActivities');if(!b||!p)return;
+    b.addEventListener('click',()=>{const open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));p.hidden=open;
+      b.firstChild.textContent=open?'See all activities ':'Hide activities ';
+      if(!open)p.scrollIntoView({behavior:'smooth',block:'start'});});})();
 </script>
 
 </body>
